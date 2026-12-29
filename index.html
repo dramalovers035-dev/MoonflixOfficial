@@ -50,7 +50,7 @@
       position: relative;
     }
 
-    button, input, a {
+    button, input, a, select {
       font-family: inherit;
       color: inherit;
       touch-action: manipulation;
@@ -495,7 +495,7 @@
       flex-direction: column;
       gap: 12px;
     }
-       .thumb-16-9 {
+    .thumb-16-9 {
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 16px;
@@ -505,9 +505,9 @@
     }
     .thumb-16-9 img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .details-title { font-size: 21px; font-weight: 800 ; line-height: 1.25; }
-    
-    .info-list
+    .details-title { font-size: 21px; font-weight: 800; line-height: 1.25; }
+
+    .info-list {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 14px;
@@ -694,24 +694,147 @@
       color: var(--muted);
     }
 
-    /* ================= BOTTOM NAV ================= */
+    /* ================= BOTTOM NAV (5 TABS) ================= */
     .bottom-nav {
       position: fixed;
-      bottom: 12px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 95;
       background: rgba(18, 13, 33, 0.96);
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 999px;
-      padding: 6px;
+      padding: 5px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 2px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+      max-width: calc(100vw - 12px);
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .nav-btn { padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #c8bfe0; display: flex; align-items: center; gap: 6px; }
+    .bottom-nav::-webkit-scrollbar { display: none; }
+    .nav-btn { padding: 7px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; color: #c8bfe0; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
     .nav-btn.active { background: linear-gradient(135deg, #e11d74, #ef4444); color: #fff; }
+
+    /* ================= ADDED: SEARCH TOP 10, WATCHLIST, SCHEDULE & PROFILE ================= */
+    .list-page-wrap { padding: 0 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .page-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #140f24;
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 44px;
+    }
+    .page-search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 14px;
+    }
+    .page-search-box input::placeholder { color: #7c7494; }
+    .row-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .row-rank {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #e11d74, #9333ea);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      flex-shrink: 0;
+    }
+    .row-poster {
+      width: 78px;
+      height: 110px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #201738;
+      flex-shrink: 0;
+    }
+    .row-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .row-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f5d0fe;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .row-details {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .row-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .profile-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .profile-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #e11d74, #9333ea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .profile-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .stat-box {
+      background: #1c1532;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+    .stat-num { font-size: 18px; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .toast {
       position: fixed;
@@ -822,7 +945,7 @@
     </div>
     <div class="footer-bottom">
       <span>© Moonflix Official</span>
-      <span id="footerVerText">v1.0.8</span>
+      <span id="footerVerText">v1.0.9</span>
     </div>
   </footer>
 
@@ -850,16 +973,18 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAV -->
+  <!-- BOTTOM NAV (5 TABS: Home, Search, Watchlist, Schedule, Profile) -->
   <div class="bottom-nav">
     <button class="nav-btn active" data-nav="home">⌂ Home</button>
-    <button class="nav-btn" data-nav="saved">🔖 Saved</button>
     <button class="nav-btn" data-nav="search">🔍 Search</button>
+    <button class="nav-btn" data-nav="watchlist">🕒 Watchlist</button>
+    <button class="nav-btn" data-nav="schedule">📅 Schedule</button>
+    <button class="nav-btn" data-nav="profile">👤 Profile</button>
   </div>
 
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYmZBgjr8jTiAAQC1D6bfg4c6g3T2ZnfOc9KU3LaTlpTfusSsZTnUIEWWUKqnLaQyTyHjO5tcnWI4g/pub?gid=0&single=true&output=csv";
-    const APP_VERSION = "1.0.8";
+    const APP_VERSION = "1.0.9";
     const FILENEXT_APP_URL = "https://t.me/filenextbot?start=ref_npw29tt";
 
     const PROMO_BANNER = {
@@ -870,6 +995,54 @@
       cta: "Copy Invite",
       url: "https://t.me/MoonflixOfficial"
     };
+
+    const MF_TEXTS = {
+      en: {
+        profile: "Profile",
+        login: "Login",
+        editProfile: "Edit Profile",
+        saveChanges: "Save Changes",
+        updateApp: "Update App",
+        appLanguage: "App Language",
+        logout: "Logout",
+        deleteAccount: "Delete Account",
+        watchlist: "Watchlist",
+        weekSchedule: "1-Week Schedule"
+      },
+      ur_rom: {
+        profile: "Profile",
+        login: "Login",
+        editProfile: "Profile Edit Karein",
+        saveChanges: "Save Karein",
+        updateApp: "App Update Check",
+        appLanguage: "App Language",
+        logout: "Logout",
+        deleteAccount: "Account Delete Karein",
+        watchlist: "Watchlist",
+        weekSchedule: "1-Week Schedule"
+      },
+      ur: {
+        profile: "پروفائل",
+        login: "لاگ ان",
+        editProfile: "پروفائل تبدیل کریں",
+        saveChanges: "محفوظ کریں",
+        updateApp: "ایپ اپڈیٹ",
+        appLanguage: "ایپ کی زبان",
+        logout: "لاگ آؤٹ",
+        deleteAccount: "اکاؤنٹ حذف کریں",
+        watchlist: "واچ لسٹ",
+        weekSchedule: "ہفتہ وار شیڈول"
+      }
+    };
+
+    function getAppLang() {
+      return localStorage.getItem("mf_app_lang") || "en";
+    }
+
+    function tText(key) {
+      const lang = getAppLang();
+      return (MF_TEXTS[lang] && MF_TEXTS[lang][key]) || MF_TEXTS.en[key] || key;
+    }
 
     function hasHashtag(item, patterns) {
       const hay = `${item.tags} ${item.section} ${item.category} ${item.language}`.toLowerCase();
@@ -888,6 +1061,7 @@
 
     let allShows = [];
     let bookmarks = JSON.parse(localStorage.getItem("mf_bookmarks") || "[]");
+    let watchHistory = JSON.parse(localStorage.getItem("mf_watch_history") || "[]");
     let activeView = "home";
     let activeSectionKey = null;
     let drawerFilter = { type: "all", value: "" };
@@ -898,6 +1072,43 @@
     let currentPixelUrl = "";
 
     document.getElementById("footerVerText").textContent = "v" + APP_VERSION;
+
+    function recordWatchHistory(item) {
+      if (!item || !item.id) return;
+      const entry = {
+        id: String(item.id),
+        title: item.title || "Untitled",
+        category: item.category || "Drama",
+        genre: item.genre || "",
+        language: item.language || "",
+        episodes: item.episodes || "",
+        rating: item.rating || "8.0",
+        poster: item.poster || "",
+        checkedAt: new Date().toLocaleString()
+      };
+      watchHistory = [entry, ...watchHistory.filter(x => String(x.id) !== String(item.id))].slice(0, 50);
+      localStorage.setItem("mf_watch_history", JSON.stringify(watchHistory));
+    }
+
+    function rowCardHTML(item, rankIdx = null, extraTag = "") {
+      const posterSrc = item.poster || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='450' viewBox='0 0 300 450'%3E%3Crect width='300' height='450' fill='%23201738'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%236d5d96' font-family='sans-serif' font-size='20'%3EMoonflix%3C/text%3E%3C/svg%3E";
+      const isHindi = /hindi/i.test((item.language || "") + " " + (item.tags || ""));
+      return `
+        <article class="row-card" data-details="${item.id}">
+          ${rankIdx !== null ? `<div class="row-rank">${rankIdx + 1}</div>` : ""}
+          <img class="row-poster" src="${escapeHtml(posterSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
+          <div class="row-info">
+            <div class="row-title">${escapeHtml(item.title)}</div>
+            <div class="row-details">${escapeHtml(item.category || "Drama")}${item.genre ? " • " + escapeHtml(item.genre) : ""}${item.episodes ? " • " + escapeHtml(item.episodes) : ""}</div>
+            <div class="row-tags">
+              <span class="mini-tag">★ ${escapeHtml(item.rating || "8.0")}</span>
+              ${isHindi ? `<span class="mini-tag hi">Hindi</span>` : (item.language ? `<span class="mini-tag">${escapeHtml(item.language)}</span>` : "")}
+              ${extraTag ? `<span class="mini-tag">${escapeHtml(extraTag)}</span>` : ""}
+            </div>
+          </div>
+        </article>
+      `;
+    }
 
     window.addEventListener("load", () => {
       setTimeout(() => document.getElementById("splash").classList.add("hide"), 1400);
@@ -1229,6 +1440,266 @@
       return true;
     }
 
+    function renderSearchPage(container) {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = q
+        ? allShows.filter(i => `${i.title} ${i.category} ${i.genre} ${i.tags} ${i.cast} ${i.language} ${i.episodes}`.toLowerCase().includes(q))
+        : allShows.slice(0, 10);
+
+      container.innerHTML = `
+        <div class="list-page-wrap">
+          <div class="page-search-box">
+            <span style="color:#7c7494;">🔍</span>
+            <input id="pageSearchInput" type="search" value="${escapeHtml(document.getElementById("searchInput").value)}" placeholder="Search drama, anime, genre, cast..." autocomplete="off" />
+          </div>
+          <div class="section-title-wrap">
+            <span class="section-bar"></span>
+            <h2 class="section-title">${q ? `Search Results (${filtered.length})` : "Top 10 Dramas"}</h2>
+          </div>
+          ${filtered.length
+            ? filtered.map((item, idx) => rowCardHTML(item, q ? null : idx)).join("")
+            : `<div class="empty-msg">Koi drama nahi mila.</div>`}
+        </div>
+      `;
+
+      const psi = document.getElementById("pageSearchInput");
+      if (psi) {
+        psi.addEventListener("input", () => {
+          document.getElementById("searchInput").value = psi.value;
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => renderSearchPage(container), 220);
+        });
+      }
+      bindCardEvents();
+    }
+
+    function renderWatchlistPage(container) {
+      container.innerHTML = `
+        <div class="list-page-wrap">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2 class="section-title">${escapeHtml(tText("watchlist"))} (${watchHistory.length})</h2>
+            </div>
+            ${watchHistory.length ? `<button class="btn-back" id="btnClearWatchlist" type="button">Clear</button>` : ""}
+          </div>
+          ${watchHistory.length
+            ? watchHistory.map(item => rowCardHTML(item, null, item.checkedAt ? `Checked: ${item.checkedAt}` : "Checked")).join("")
+            : `<div class="empty-msg">Abhi tak kisi drama ko check nahi kiya gaya.</div>`}
+        </div>
+      `;
+      const clearBtn = document.getElementById("btnClearWatchlist");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          watchHistory = [];
+          localStorage.removeItem("mf_watch_history");
+          showToast("Watchlist cleared");
+          renderWatchlistPage(container);
+        });
+      }
+      bindCardEvents();
+    }
+
+    function renderSchedulePage(container) {
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const scheduleBuckets = days.map((day) => {
+        const matches = allShows.filter(s => new RegExp(`\\b${day}\\b`, "i").test(String(s.episodes || "")));
+        return { day, items: matches };
+      });
+
+      container.innerHTML = `
+        <div class="list-page-wrap" style="padding-top:14px;padding-bottom:92px;">
+          <div class="section-title-wrap">
+            <span class="section-bar"></span>
+            <h2 class="section-title">${escapeHtml(tText("weekSchedule"))}</h2>
+          </div>
+
+          ${scheduleBuckets.map(slot => `
+            <div class="story-box" style="padding:12px;">
+              <div style="font-size:14px;font-weight:800;color:#f5d0fe;margin-bottom:10px;">${slot.day}</div>
+              ${slot.items.length
+                ? slot.items.map(it => {
+                    const posterSrc = it.poster || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='450' viewBox='0 0 300 450'%3E%3Crect width='300' height='450' fill='%23201738'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%236d5d96' font-family='sans-serif' font-size='20'%3EMoonflix%3C/text%3E%3C/svg%3E";
+                    return `
+                      <div class="row-card" data-details="${it.id}" style="margin-bottom:8px;align-items:center;">
+                        <img class="row-poster" src="${escapeHtml(posterSrc)}" alt="${escapeHtml(it.title)}" loading="lazy" />
+                        <div class="row-info">
+                          <div class="row-title">${escapeHtml(it.title)}</div>
+                          <div class="row-details">${escapeHtml(it.category || "Drama")}${it.episodes ? " • " + escapeHtml(it.episodes) : ""}</div>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")
+                : `<div style="font-size:12px;color:var(--muted);">No drama scheduled</div>`}
+            </div>
+          `).join("")}
+        </div>
+      `;
+      bindCardEvents();
+    }
+
+    function renderProfilePage(container) {
+      const AUTH_KEY = "mf_user_auth";
+      let authUser = null;
+      try { authUser = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch {}
+      const currentLang = getAppLang();
+
+      if (!authUser) {
+        container.innerHTML = `
+          <div class="list-page-wrap">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2 class="section-title">${escapeHtml(tText("login"))}</h2>
+            </div>
+
+            <div class="profile-card" style="align-items:stretch;text-align:left;gap:12px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="profile-avatar" style="flex-shrink:0;">M</div>
+                <div>
+                  <div style="font-size:17px;font-weight:800;color:#fff;">Moonflix Official</div>
+                  <div style="font-size:12px;color:var(--muted);">v${APP_VERSION}</div>
+                </div>
+              </div>
+
+              <input id="loginNameInput" type="text" placeholder="Username / Name" maxlength="32"
+                style="height:42px;border-radius:11px;background:#100b1d;border:1px solid rgba(192,132,252,0.3);padding:0 12px;color:#fff;font-size:13px;outline:none;" />
+              <input id="loginEmailInput" type="email" placeholder="Email address"
+                style="height:42px;border-radius:11px;background:#100b1d;border:1px solid rgba(192,132,252,0.3);padding:0 12px;color:#fff;font-size:13px;outline:none;" />
+              <input id="loginPassInput" type="password" placeholder="Password (min 4 chars)"
+                style="height:42px;border-radius:11px;background:#100b1d;border:1px solid rgba(192,132,252,0.3);padding:0 12px;color:#fff;font-size:13px;outline:none;" />
+
+              <button class="btn-big btn-download" id="btnLoginSubmit" type="button" style="height:44px;">${escapeHtml(tText("login"))}</button>
+
+              <div class="story-box" style="padding:12px;">
+                <div style="font-size:12px;font-weight:700;color:#e9d5ff;margin-bottom:8px;">${escapeHtml(tText("appLanguage"))}</div>
+                <select id="profileLangSelect" style="width:100%;height:38px;border-radius:10px;background:#100b1d;color:#fff;border:1px solid rgba(255,255,255,0.14);padding:0 10px;">
+                  <option value="en" ${currentLang === "en" ? "selected" : ""}>English</option>
+                  <option value="ur_rom" ${currentLang === "ur_rom" ? "selected" : ""}>Roman Urdu</option>
+                  <option value="ur" ${currentLang === "ur" ? "selected" : ""}>اردو (Urdu)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("profileLangSelect").addEventListener("change", (e) => {
+          localStorage.setItem("mf_app_lang", e.target.value);
+          showToast("Language updated");
+          renderProfilePage(container);
+        });
+
+        document.getElementById("btnLoginSubmit").addEventListener("click", () => {
+          const name = (document.getElementById("loginNameInput").value || "").trim() || "Moonflix User";
+          const email = (document.getElementById("loginEmailInput").value || "").trim();
+          const pass = (document.getElementById("loginPassInput").value || "").trim();
+          if (!email || !email.includes("@")) return showToast("Sahi email likhein");
+          if (pass.length < 4) return showToast("Password kam az kam 4 characters ka ho");
+          localStorage.setItem(AUTH_KEY, JSON.stringify({ name, email, loggedInAt: new Date().toLocaleDateString() }));
+          showToast("Login ho gaya!");
+          renderProfilePage(container);
+        });
+        return;
+      }
+
+      const initial = (authUser.name || "M").charAt(0).toUpperCase();
+      container.innerHTML = `
+        <div class="list-page-wrap">
+          <div class="section-title-wrap">
+            <span class="section-bar"></span>
+            <h2 class="section-title">${escapeHtml(tText("profile"))}</h2>
+          </div>
+
+          <div class="profile-card" style="align-items:stretch;text-align:left;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="profile-avatar" style="flex-shrink:0;">${escapeHtml(initial)}</div>
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:18px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(authUser.name)}</div>
+                <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(authUser.email)}</div>
+                <div style="font-size:11px;color:#c084fc;margin-top:2px;">v${APP_VERSION}</div>
+              </div>
+            </div>
+
+            <div class="profile-stats">
+              <div class="stat-box"><div class="stat-num">${allShows.length}</div><div class="stat-lbl">Shows</div></div>
+              <div class="stat-box"><div class="stat-num">${bookmarks.length}</div><div class="stat-lbl">Saved</div></div>
+              <div class="stat-box"><div class="stat-num">${watchHistory.length}</div><div class="stat-lbl">Checked</div></div>
+            </div>
+
+            <!-- Edit Profile -->
+            <div class="story-box" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:13px;font-weight:800;color:#f5d0fe;">${escapeHtml(tText("editProfile"))}</div>
+              <input id="editNameInput" type="text" value="${escapeHtml(authUser.name)}" placeholder="Name"
+                style="height:38px;border-radius:10px;background:#100b1d;border:1px solid rgba(255,255,255,0.14);padding:0 10px;color:#fff;font-size:13px;" />
+              <input id="editEmailInput" type="email" value="${escapeHtml(authUser.email)}" placeholder="Email"
+                style="height:38px;border-radius:10px;background:#100b1d;border:1px solid rgba(255,255,255,0.14);padding:0 10px;color:#fff;font-size:13px;" />
+              <button id="btnSaveEditProfile" class="promo-cta" type="button" style="height:38px;">${escapeHtml(tText("saveChanges"))}</button>
+            </div>
+
+            <!-- Update App -->
+            <button id="btnProfileUpdateApp" class="btn-card btn-details" type="button" style="height:42px;">↻ ${escapeHtml(tText("updateApp"))} (v${APP_VERSION})</button>
+
+            <!-- App Language -->
+            <div class="story-box" style="padding:12px;">
+              <div style="font-size:12px;font-weight:700;color:#e9d5ff;margin-bottom:6px;">${escapeHtml(tText("appLanguage"))}</div>
+              <select id="profileLangSelect" style="width:100%;height:38px;border-radius:10px;background:#100b1d;color:#fff;border:1px solid rgba(255,255,255,0.14);padding:0 10px;">
+                <option value="en" ${currentLang === "en" ? "selected" : ""}>English</option>
+                <option value="ur_rom" ${currentLang === "ur_rom" ? "selected" : ""}>Roman Urdu</option>
+                <option value="ur" ${currentLang === "ur" ? "selected" : ""}>اردو (Urdu)</option>
+              </select>
+            </div>
+
+            <!-- End Middle: Logout & Delete Account -->
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:6px;">
+              <button id="btnLogoutUser" type="button"
+                style="height:40px;padding:0 18px;border-radius:11px;background:#231a3d;border:1px solid rgba(192,132,252,0.35);color:#f3e8ff;font-size:12px;font-weight:800;">
+                ${escapeHtml(tText("logout"))}
+              </button>
+              <button id="btnDeleteAccount" type="button"
+                style="height:40px;padding:0 18px;border-radius:11px;background:#3a1220;border:1px solid rgba(239,68,68,0.5);color:#fda4af;font-size:12px;font-weight:800;">
+                ${escapeHtml(tText("deleteAccount"))}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnSaveEditProfile").addEventListener("click", () => {
+        const name = (document.getElementById("editNameInput").value || "").trim() || authUser.name;
+        const email = (document.getElementById("editEmailInput").value || "").trim() || authUser.email;
+        if (!email.includes("@")) return showToast("Sahi email likhein");
+        localStorage.setItem(AUTH_KEY, JSON.stringify({ ...authUser, name, email }));
+        showToast("Profile updated");
+        renderProfilePage(container);
+      });
+
+      document.getElementById("btnProfileUpdateApp").addEventListener("click", () => {
+        document.getElementById("btnUpdateApp").click();
+      });
+
+      document.getElementById("profileLangSelect").addEventListener("change", (e) => {
+        localStorage.setItem("mf_app_lang", e.target.value);
+        showToast("Language updated");
+        renderProfilePage(container);
+      });
+
+      document.getElementById("btnLogoutUser").addEventListener("click", () => {
+        localStorage.removeItem(AUTH_KEY);
+        showToast("Logged out");
+        renderProfilePage(container);
+      });
+
+      document.getElementById("btnDeleteAccount").addEventListener("click", () => {
+        if (!confirm("Kya aap waqai account aur local data delete karna chahte hain?")) return;
+        localStorage.removeItem(AUTH_KEY);
+        localStorage.removeItem("mf_bookmarks");
+        localStorage.removeItem("mf_watch_history");
+        bookmarks = [];
+        watchHistory = [];
+        showToast("Account deleted");
+        renderProfilePage(container);
+      });
+    }
+
     function render() {
       const main = document.getElementById("mainContent");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
@@ -1236,15 +1707,22 @@
       document.querySelectorAll(".nav-btn").forEach(b => {
         b.classList.toggle("active",
           (b.dataset.nav === "home" && activeView === "home") ||
-          (b.dataset.nav === "saved" && activeView === "saved") ||
-          (b.dataset.nav === "search" && activeView === "search")
+          (b.dataset.nav === "search" && activeView === "search") ||
+          (b.dataset.nav === "watchlist" && activeView === "watchlist") ||
+          (b.dataset.nav === "schedule" && activeView === "schedule") ||
+          (b.dataset.nav === "profile" && activeView === "profile")
         );
       });
 
-      if (query || activeView === "search") {
+      if (activeView === "search") { clearInterval(heroTimer); renderSearchPage(main); return; }
+      if (activeView === "watchlist") { clearInterval(heroTimer); renderWatchlistPage(main); return; }
+      if (activeView === "schedule") { clearInterval(heroTimer); renderSchedulePage(main); return; }
+      if (activeView === "profile") { clearInterval(heroTimer); renderProfilePage(main); return; }
+
+      if (query) {
         clearInterval(heroTimer);
-        const list = query ? allShows.filter(i => `${i.title} ${i.category} ${i.genre} ${i.tags} ${i.cast} ${i.language} ${i.episodes}`.toLowerCase().includes(query)) : allShows;
-        renderGrid(main, query ? `Results for "${query}" (${list.length})` : `All Shows (${list.length})`, list, false);
+        const list = allShows.filter(i => `${i.title} ${i.category} ${i.genre} ${i.tags} ${i.cast} ${i.language} ${i.episodes}`.toLowerCase().includes(query));
+        renderGrid(main, `Results for "${query}" (${list.length})`, list, false);
         return;
       }
       if (activeView === "saved") { clearInterval(heroTimer); renderGrid(main, `Saved Shows (${allShows.filter(i => bookmarks.includes(String(i.id))).length})`, allShows.filter(i => bookmarks.includes(String(i.id))), true); return; }
@@ -1344,6 +1822,7 @@
     }
 
     function openDetailsPage(item) {
+      recordWatchHistory(item);
       document.getElementById("detailsTopTitle").textContent = item.title;
       const hasThumb = Boolean(item.thumbnail);
       const bannerUrl = item.banner169 || item.poster || "";
@@ -1482,8 +1961,10 @@
     document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => {
       const nav = btn.dataset.nav;
       if (nav === "home") { document.getElementById("searchInput").value = ""; activeView = "home"; activeSectionKey = null; drawerFilter = { type: "all", value: "" }; }
-      else if (nav === "saved") { activeView = "saved"; gridLimit = 24; }
-      else if (nav === "search") { activeView = "search"; gridLimit = 24; document.getElementById("searchInput").focus(); }
+      else if (nav === "search") { activeView = "search"; gridLimit = 24; }
+      else if (nav === "watchlist") { activeView = "watchlist"; }
+      else if (nav === "schedule") { activeView = "schedule"; }
+      else if (nav === "profile") { activeView = "profile"; }
       renderPills(); render(); window.scrollTo(0, 0);
     }));
 
