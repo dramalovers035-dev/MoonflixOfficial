@@ -659,7 +659,7 @@
     .comment-item { background: #1b1430; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; }
     .comment-author { font-weight: 800; color: #f5d0fe; margin-bottom: 2px; }
 
-    /* ================= CENTER PIXELDRAIN & FILENEXT POPUP ================= */
+    /* ================= CENTER PIXELDRAIN, FILENEXT & UPDATE POPUPS ================= */
     .center-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -972,7 +972,7 @@
     <div class="header-top">
       <div class="brand">Moonflix Official</div>
       <div class="header-actions">
-        <button id="btnUpdateApp" class="btn-update" title="Check App Update">↻ Update</button>
+        <button id="btnUpdateApp" class="btn-update" title="App Update & Refresh">↻ Update</button>
         <button id="btnInstall" class="btn-install">↓ App</button>
       </div>
     </div>
@@ -1006,7 +1006,7 @@
     </div>
     <div class="footer-bottom">
       <span>© Moonflix Official</span>
-      <span id="footerVerText">v1.0.9</span>
+      <span id="footerVerText">v1.1.0</span>
     </div>
   </footer>
 
@@ -1018,6 +1018,26 @@
     </div>
     <div id="detailsBody" class="details-body"></div>
   </section>
+
+  <!-- CENTER UPDATE & REFRESH MODAL -->
+  <div id="updateModalBackdrop" class="center-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="center-modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 id="updateModalTitle">App Management (v1.1.0)</h3>
+        <button class="btn-back" id="btnCloseUpdateModal" type="button">✕</button>
+      </div>
+      <div class="dl-sides">
+        <button class="dl-side-btn active" id="btnTabUpdateApp" type="button">Update the App</button>
+        <button class="dl-side-btn" id="btnTabRefreshApp" type="button">Refresh the App</button>
+      </div>
+      <div class="guide-note" id="updateModalDesc">
+        PWA Service Worker aur app shell ka naya version check/install karega aur page reload karega.
+      </div>
+      <button class="btn-big btn-download" id="btnConfirmUpdateAction" type="button" style="height:42px;">
+        Update the App
+      </button>
+    </div>
+  </div>
 
   <!-- CENTER PIXELDRAIN MODAL -->
   <div id="pixelModalBackdrop" class="center-modal-backdrop" role="dialog" aria-modal="true">
@@ -1066,12 +1086,76 @@
 
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYmZBgjr8jTiAAQC1D6bfg4c6g3T2ZnfOc9KU3LaTlpTfusSsZTnUIEWWUKqnLaQyTyHjO5tcnWI4g/pub?gid=0&single=true&output=csv";
-    const APP_VERSION = "1.0.9";
+    const APP_VERSION = "1.1.0";
     const FILENEXT_APP_URL = "https://play.google.com/store/search?q=FileNext&c=apps";
     const CSV_CACHE_KEY = "mf_csv_cache_v1";
     const CSV_CACHE_TTL = 10 * 60 * 1000;
     const STATE_KEY = "mf_state_v1";
     const FALLBACK_POSTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='450' viewBox='0 0 300 450'%3E%3Crect width='300' height='450' fill='%23201738'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%236d5d96' font-family='sans-serif' font-size='20'%3EMoonflix%3C/text%3E%3C/svg%3E";
+
+    const MF_GENRES_60 = [
+      "Age-Gap Romance",
+      "Romance",
+      "Comedy",
+      "Romantic Comedy",
+      "Action",
+      "Thriller",
+      "Mystery",
+      "Suspense",
+      "Crime",
+      "Drama",
+      "Melodrama",
+      "Fantasy",
+      "Supernatural",
+      "Horror",
+      "Historical",
+      "Period Drama",
+      "School Life",
+      "Campus Life",
+      "College Life",
+      "Slice of Life",
+      "Family",
+      "Youth",
+      "Friendship",
+      "Medical",
+      "Law",
+      "Political",
+      "Military",
+      "Business",
+      "Workplace",
+      "Sports",
+      "Adventure",
+      "Survival",
+      "Psychological",
+      "Revenge",
+      "Coming of Age",
+      "Music",
+      "Food",
+      "Sci-Fi (Science Fiction)",
+      "Time Travel",
+      "Martial Arts",
+      "War",
+      "Biography",
+      "Documentary",
+      "Superhero",
+      "Historical Romance",
+      "Disaster",
+      "Love Triangle",
+      "Forbidden Love",
+      "Second Chance Romance",
+      "Childhood Friends",
+      "Enemies to Lovers",
+      "Contract Relationship",
+      "Forced Marriage",
+      "Arranged Marriage",
+      "Office Romance",
+      "First Love",
+      "Unrequited Love",
+      "Fake Dating",
+      "Body Swap",
+      "Reincarnation",
+      "Parallel Universe"
+    ];
 
     const PROMO_BANNER = {
       enabled: true,
@@ -1114,9 +1198,32 @@
     let heroTimer = null;
     let currentPixelUrl = "";
     let currentDetailsItem = null;
+    let activeUpdateTab = "update";
+    let swRegistration = null;
     let searchTimer;
 
     document.getElementById("footerVerText").textContent = "v" + APP_VERSION;
+    document.getElementById("updateModalTitle").textContent = "App Management (v" + APP_VERSION + ")";
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try {
+          swRegistration = await navigator.serviceWorker.register("./sw.js");
+          if (swRegistration.waiting) {
+            document.getElementById("btnUpdateApp").classList.add("has-update");
+          }
+          swRegistration.addEventListener("updatefound", () => {
+            const installing = swRegistration.installing;
+            if (!installing) return;
+            installing.addEventListener("statechange", () => {
+              if (installing.state === "installed" && navigator.serviceWorker.controller) {
+                document.getElementById("btnUpdateApp").classList.add("has-update");
+              }
+            });
+          });
+        } catch {}
+      });
+    }
 
     function savePersistedState(extra = {}) {
       try {
@@ -1199,39 +1306,68 @@
     document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
 
-    async function checkRemoteUpdate(triggerReload = false) {
+    function syncUpdateModalTab(tab) {
+      activeUpdateTab = tab;
+      const isUpdate = tab === "update";
+      document.getElementById("btnTabUpdateApp").classList.toggle("active", isUpdate);
+      document.getElementById("btnTabRefreshApp").classList.toggle("active", !isUpdate);
+      document.getElementById("updateModalDesc").textContent = isUpdate
+        ? "PWA Service Worker aur app shell ka naya version check/install karega aur page reload karega."
+        : "Local CSV cache (mf_csv_cache_v1) clear karke Google Sheet se fresh data force-sync karega.";
+      document.getElementById("btnConfirmUpdateAction").textContent = isUpdate ? "Update the App" : "Refresh the App";
+    }
+
+    function openUpdateModal() {
+      syncUpdateModalTab("update");
+      document.getElementById("updateModalBackdrop").classList.add("open");
+    }
+
+    document.getElementById("btnUpdateApp").addEventListener("click", openUpdateModal);
+    document.getElementById("btnCloseUpdateModal").addEventListener("click", () => document.getElementById("updateModalBackdrop").classList.remove("open"));
+    document.getElementById("btnTabUpdateApp").addEventListener("click", () => syncUpdateModalTab("update"));
+    document.getElementById("btnTabRefreshApp").addEventListener("click", () => syncUpdateModalTab("refresh"));
+
+    document.getElementById("btnConfirmUpdateAction").addEventListener("click", async () => {
+      const btn = document.getElementById("btnUpdateApp");
+      if (activeUpdateTab === "refresh") {
+        localStorage.removeItem(CSV_CACHE_KEY);
+        document.getElementById("updateModalBackdrop").classList.remove("open");
+        showToast("Refreshing CSV data...");
+        await loadData(true);
+        showToast("Data synced!");
+        return;
+      }
+
+      document.getElementById("updateModalBackdrop").classList.remove("open");
+      showToast("Checking for app update...");
+      try {
+        if (swRegistration) {
+          await swRegistration.update();
+          if (swRegistration.waiting) {
+            swRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
+          }
+        }
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        btn.classList.remove("has-update");
+        setTimeout(() => window.location.reload(), 600);
+      } catch {
+        window.location.reload();
+      }
+    });
+
+    async function checkRemoteUpdate() {
       const btn = document.getElementById("btnUpdateApp");
       try {
         const res = await fetch(window.location.href.split("?")[0] + "?vcheck=" + Date.now(), { cache: "no-store" });
         const text = await res.text();
         const match = text.match(/const APP_VERSION\s*=\s*["']([^"']+)["']/);
         const latestVer = match ? match[1] : APP_VERSION;
-        const hasUpdate = latestVer !== APP_VERSION;
-        btn.classList.toggle("has-update", hasUpdate);
-
-        if (triggerReload) {
-          if (hasUpdate) {
-            showToast("New version " + latestVer + " found! Updating...");
-            localStorage.removeItem(CSV_CACHE_KEY);
-            if ("caches" in window) {
-              const keys = await caches.keys();
-              await Promise.all(keys.map(k => caches.delete(k)));
-            }
-            btn.classList.remove("has-update");
-            setTimeout(() => window.location.reload(true), 700);
-          } else {
-            localStorage.removeItem(CSV_CACHE_KEY);
-            btn.classList.remove("has-update");
-            showToast("App is already up to date (v" + APP_VERSION + ")");
-            loadData(true);
-          }
-        }
-      } catch {
-        if (triggerReload) showToast("Update check failed.");
-      }
+        btn.classList.toggle("has-update", latestVer !== APP_VERSION);
+      } catch {}
     }
-
-    document.getElementById("btnUpdateApp").addEventListener("click", () => checkRemoteUpdate(true));
 
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
     document.getElementById("btnInstall").addEventListener("click", async () => {
@@ -1313,11 +1449,8 @@
     }
 
     function populateDrawerGenres() {
-      const baseGenres = ["Action", "Romance", "Thriller", "Fantasy", "Comedy", "Drama", "Mystery", "Sci-Fi", "Historical", "Slice of Life", "School", "Revenge", "Supernatural", "Horror"];
-      const set = new Set(baseGenres);
-      allShows.forEach(s => { (s.genre || "").split(/[,/|]/).forEach(g => { const clean = g.trim(); if (clean) set.add(clean); }); });
       const box = document.getElementById("drawerGenreChips");
-      box.innerHTML = Array.from(set).map(g => `<button class="drawer-chip" data-filter-type="genre" data-filter-value="${escapeHtml(g)}">${escapeHtml(g)}</button>`).join("");
+      box.innerHTML = MF_GENRES_60.map(g => `<button class="drawer-chip" data-filter-type="genre" data-filter-value="${escapeHtml(g)}">${escapeHtml(g)}</button>`).join("");
 
       drawer.querySelectorAll(".drawer-chip").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1557,7 +1690,7 @@
         showToast("Profile updated");
         renderProfilePage(container);
       });
-      document.getElementById("btnProfileUpdateApp").addEventListener("click", () => document.getElementById("btnUpdateApp").click());
+      document.getElementById("btnProfileUpdateApp").addEventListener("click", openUpdateModal);
       document.getElementById("profileLangSelect").addEventListener("change", (e) => { localStorage.setItem("mf_app_lang", e.target.value); showToast("Language updated"); renderProfilePage(container); });
       document.getElementById("btnLogoutUser").addEventListener("click", () => { localStorage.removeItem(AUTH_KEY); showToast("Logged out"); renderProfilePage(container); });
       document.getElementById("btnDeleteAccount").addEventListener("click", () => {
@@ -1799,6 +1932,7 @@
     document.getElementById("btnCloseDetails").addEventListener("click", () => { closeDetailsPage(); if (location.hash.startsWith("#details-")) history.back(); });
 
     window.addEventListener("popstate", () => {
+      if (document.getElementById("updateModalBackdrop").classList.contains("open")) { document.getElementById("updateModalBackdrop").classList.remove("open"); return; }
       if (document.getElementById("fileNextModalBackdrop").classList.contains("open")) { document.getElementById("fileNextModalBackdrop").classList.remove("open"); return; }
       if (document.getElementById("pixelModalBackdrop").classList.contains("open")) { document.getElementById("pixelModalBackdrop").classList.remove("open"); return; }
       if (document.getElementById("detailsPage").classList.contains("open")) closeDetailsPage();
@@ -1849,7 +1983,7 @@
     }, { passive: true });
 
     loadData();
-    checkRemoteUpdate(false);
+    checkRemoteUpdate();
   </script>
 </body>
 </html>
